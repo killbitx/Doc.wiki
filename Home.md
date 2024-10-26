@@ -58,7 +58,7 @@ On your windows Machine
     >     sudo apt-get install nfs-common acl -y
     >     sudo mkdir /media/NASPlexMediaNFS
 
-2. The command below will be used to map to your NAS. Change the IP address below for the IP address and share of your Synology
+2. The command below will be used to map to your NAS. Change `XXX.XXX.XXX.XXXX:/volume1/PlexMedia` below for the IP address and share of your Synology
 
     >     sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
     >     sudo mount -a
@@ -193,6 +193,30 @@ On your windows Machine
     >           - PGID=${PGID}
     >           - TZ=${TZ}
 
+4. Update the environment file
+    >     sudo nano /etc/environment
+
+5. Delete all the contence of the file (Ctrl + K) 
+
+6. Paste the following and save updating the XXXXXXXX in the path to the home directory (CTRL + X)
+
+    >     PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/>
+    >     PUID=1000
+    >     PGID=998
+    >     TZ="America/Los_Angeles"
+    >     USERDIR="/home/xxxxxxxx"
+
+7. **IMPORTANT** Close you session of putty / Exit the putty app
+
+8. Open Putty again and Login to the server
+
+9. Go into the docker directory
+
+    >     cd docker
+
+10. MAGIC TIME. If you have done everything above correctly now is the moment of truth. Run the following command
+
+    >     docker compose up -d
 
 # Maintenance
 
