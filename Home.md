@@ -34,8 +34,29 @@ On your windows Machine
 3. You should be prompted with a black screen and a prompt asking for a `user name`. Enter the username you used when setting up the server and hit enter.
 4. You will now be asked for a `password`. Enter your password and hit enter.
 5. If all goes well you will now be logged in to you new server.
-6. To install docker and docker compose follow these  [instructions](https://docs.docker.com/engine/install/ubuntu/ )
+6. To install docker and docker compose follow these  [instructions](https://docs.docker.com/engine/install/ubuntu/ ) 
+**STOP AT STEP 3 Running the hello-world container**
+7. Follow post installation [here](https://docs.docker.com/engine/install/linux-postinstall/)
 
+## Setup your NAS
 
+## Connect to your NAS
+1. Back on your putty session copy the following commands and run them. This will update all the packages, install NFS, create a directory which will be used to map to your NAS.
 
+***
 
+    sudo apt-get update -y
+    sudo apt-get upgrade -y
+    sudo apt-get install nfs-common acl -y
+    sudo mkdir /media/NASPlexMediaNFS
+
+2. The command below will be used to map to your NAS. Change the IP address below for the IP address and share of your Synology
+
+***
+    sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
+    sudo mount -a
+
+3. If everything has work correctly if you run the following command you will see a green directory
+
+***
+    ls /media
