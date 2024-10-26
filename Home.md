@@ -14,7 +14,7 @@
 
 ## 1.2 Install Ubuntu on Hardware
 1. On the hardware you want to install Ubuntu. Ensure it is powered off. Insert the USB key you have just created
-2. Power on the hardware and keep pressing "F12" THis should take you into boot option
+2. Power on the hardware and keep pressing `F12` This should take you into boot option
 3. Select the USB with Ubuntu on and hit enter
 4. Allow Ubuntu to run. You may need to select "Install Ubuntu Server" from the menu option
 5. Continue through the installation screens selection all default options until you you hit the page `Guided storage configuration`
@@ -52,145 +52,147 @@ On your windows Machine
 ## Connect your server to your NAS
 1. Back on your putty session copy the following commands and run them. This will update all the packages, install NFS, create a directory which will be used to map to your NAS.
 
-***
-    sudo apt-get update -y
-    sudo apt-get upgrade -y
-    sudo apt-get install nfs-common acl -y
-    sudo mkdir /media/NASPlexMediaNFS
+
+    >     sudo apt-get update -y
+    >     sudo apt-get upgrade -y
+    >     sudo apt-get install nfs-common acl -y
+    >     sudo mkdir /media/NASPlexMediaNFS
 
 2. The command below will be used to map to your NAS. Change the IP address below for the IP address and share of your Synology
 
-***
-    sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
-    sudo mount -a
+    >     sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
+    >     sudo mount -a
 
 3. If everything has worked correctly if you run the following command you will see a green directory `NASPlexMediaNFS`
-
-***
-    ls /media
-
+    >     ls /media
 ## Making the Magic Happen
 1. Creating the directory where everything will be stored
-***
-    mkdir ~/docker
-    cd docker
-
+    >     mkdir ~/docker
+    >     cd docker
 2. Create the docker file
-***
-    nano docker-compose.yml
+    >     nano docker-compose.yml
+3. Paste the following into the file that just opened and save (Ctrl + X) 
+    >    #===PORTAINER================
+    >    portainer:
+    >       image: portainer/portainer-ce:latest
+    >        container_name: portainer
+    >        restart: always
+    >        command: -H unix:///var/run/docker.sock
+    >        ports:
+    >          - "9000:9000"
+    >        volumes:
+    >          - /var/run/docker.sock:/var/run/docker.sock
+    >          - ${USERDIR}/docker/portainer/data:/data
+    >          - ${USERDIR}/docker/shared:/shared
+    >        environment:
+    >          - TZ=${TZ}
+    >    #===Watchtower================
+    >    watchtower:
+    >    container_name: watchtower
+    >        restart: always    
+    >        image: containrrr/watchtower
+    >        volumes:
+    >          - /var/run/docker.sock:/var/run/docker.sock
+    >        command: --schedule "0 0 4 * * *" --cleanup
+    >    #===NZBGET====================
+    >    #  nzbget:
+    >    #    image: "linuxserver/nzbget"
+    >    #    container_name: "nzbget"
+    >    #    volumes:
+    >    #      - ${USERDIR}/docker/nzbget:/config
+    >    #      - ${USERDIR}/Downloads:/downloads
+    >    #      - ${USERDIR}/Downloads/incomplete:/incomplete-downloads
+    >    #      - ${USERDIR}/docker/shared:/shared
+    >    #      - ${USERDIR}/docker/media:/Media
+    >    #    ports:
+    >    #      - "8082:6789"
+    >    #    restart: always
+    >    #    environment:
+    >    #      - PUID=${PUID}
+    >    #      - PGID=${PGID}
+    >    #      - TZ=${TZ}
+    >    #===SABNZDB====================
+    >    sabnzdb:
+    >        image: lscr.io/linuxserver/sabnzbd:latest
+    >        container_name: "sabnzdb"
+    >        volumes:
+    >          - ${USERDIR}/docker/sabnzdb:/config
+    >          - ${USERDIR}/Downloads:/downloads
+    >          - ${USERDIR}/Downloads/incomplete:/incomplete-downloads
+    >          - ${USERDIR}/docker/shared:/shared
+    >          - ${USERDIR}/docker/media:/Media
+    >        ports:
+    >          - "8181:8080"
+    >        restart: always
+    >        environment:
+    >          - PUID=${PUID}
+    >          - PGID=${PGID}
+    >          - TZ=${TZ}
+    >    #      - DOCKER_MODS=linuxserver/mods@sabnzdb-par2cmdline-turbo
+    >    #==RADARR======================
+    >      radarr:
+    >        image: lscr.io/linuxserver/radarr:latest
+    >        container_name: "radarr"
+    >        volumes:
+    >         - ${USERDIR}/docker/radarr:/config
+    >          - ${USERDIR}/Downloads:/downloads
+    >          - ${USERDIR}/docker/media:/movies
+    >          - "/etc/localtime:/etc/localtime:ro"
+    >          - ${USERDIR}/docker/shared:/shared
+    >          - ${USERDIR}/docker/media:/Media
+    >        ports:
+    >          - "7878:7878"
+    >        restart: always
+    >        environment:
+    >          - PUID=${PUID}
+    >          - PGID=${PGID}
+    >          - TZ=${TZ}
+    >    #==PLEX=================
+    >    #  plexms:
+    >    #    container_name: plexms
+    >    #    restart: always
+    >    #    image: plexinc/pms-docker
+    >    #    network_mode: host
+    >    #    volumes:
+    >    #      - ${USERDIR}/docker/plexms:/config
+    >    #      - ${USERDIR}/Downloads/plex_tmp:/transcode
+    >    #      - ${USERDIR}/docker/media:/Media
+    >    #      - /docker/shared:/shared
+    >    #    devices:
+    >    #      - /dev/dri:/dev/dri
+    >    #    environment:
+    >    #      - TZ=${TZ}
+    >    #      - HOSTNAME="XXXXXXXXX"
+    >    #      - PLEX_CLAIM="XXXXXXXXXXXX"
+    >    #      - PLEX_UID=${PUID}
+    >    #      - PLEX_GID=${PGID}
+    >    #      - ADVERTISE_IP="XXXXXXXXXXX"
+    >    #==SONARR v4======================
+    >      sonarrv4:
+    >        image: "linuxserver/sonarr:develop"
+    >        container_name: "sonarrv4BETA"
+    >        volumes:
+    >          - ${USERDIR}/docker/sonarr4:/config
+    >          - ${USERDIR}/Downloads:/downloads
+    >          - ${USERDIR}/docker/media:/tv
+    >          - "/etc/localtime:/etc/localtime:ro"
+    >          - ${USERDIR}/docker/shared:/shared
+    >          - ${USERDIR}/docker/media:/Media
+    >        ports:
+    >            - "8081:8989"
+    >        restart: always
+    >        environment:
+    >          - PUID=${PUID}
+    >          - PGID=${PGID}
+    >          - TZ=${TZ}
 
-3. Paste the following into the file that just opened and save (Ctrl + X)
-***
-    #===PORTAINER================
-      portainer:
-        image: portainer/portainer-ce:latest
-        container_name: portainer
-        restart: always
-        command: -H unix:///var/run/docker.sock
-        ports:
-          - "9000:9000"
-        volumes:
-          - /var/run/docker.sock:/var/run/docker.sock
-          - ${USERDIR}/docker/portainer/data:/data
-          - ${USERDIR}/docker/shared:/shared
-        environment:
-          - TZ=${TZ}
-    #===Watchtower================
-      watchtower:
-        container_name: watchtower
-        restart: always
-        image: containrrr/watchtower
-        volumes:
-          - /var/run/docker.sock:/var/run/docker.sock
-        command: --schedule "0 0 4 * * *" --cleanup
-    #===NZBGET====================
-    #  nzbget:
-    #    image: "linuxserver/nzbget"
-    #    container_name: "nzbget"
-    #    volumes:
-    #      - ${USERDIR}/docker/nzbget:/config
-    #      - ${USERDIR}/Downloads:/downloads
-    #      - ${USERDIR}/Downloads/incomplete:/incomplete-downloads
-    #      - ${USERDIR}/docker/shared:/shared
-    #      - ${USERDIR}/docker/media:/Media
-    #    ports:
-    #      - "8082:6789"
-    #    restart: always
-    #    environment:
-    #      - PUID=${PUID}
-    #      - PGID=${PGID}
-    #      - TZ=${TZ}
-    #===SABNZDB====================
-      sabnzdb:
-        image: lscr.io/linuxserver/sabnzbd:latest
-        container_name: "sabnzdb"
-        volumes:
-          - ${USERDIR}/docker/sabnzdb:/config
-          - ${USERDIR}/Downloads:/downloads
-          - ${USERDIR}/Downloads/incomplete:/incomplete-downloads
-          - ${USERDIR}/docker/shared:/shared
-          - ${USERDIR}/docker/media:/Media
-        ports:
-          - "8181:8080"
-        restart: always
-        environment:
-          - PUID=${PUID}
-          - PGID=${PGID}
-          - TZ=${TZ}
-    #      - DOCKER_MODS=linuxserver/mods@sabnzdb-par2cmdline-turbo
-    #==RADARR======================
-      radarr:
-        image: lscr.io/linuxserver/radarr:latest
-        container_name: "radarr"
-        volumes:
-          - ${USERDIR}/docker/radarr:/config
-          - ${USERDIR}/Downloads:/downloads
-          - ${USERDIR}/docker/media:/movies
-          - "/etc/localtime:/etc/localtime:ro"
-          - ${USERDIR}/docker/shared:/shared
-          - ${USERDIR}/docker/media:/Media
-        ports:
-          - "7878:7878"
-        restart: always
-        environment:
-          - PUID=${PUID}
-          - PGID=${PGID}
-          - TZ=${TZ}
-    #==PLEX=================
-    #  plexms:
-    #    container_name: plexms
-    #    restart: always
-    #    image: plexinc/pms-docker
-    #    network_mode: host
-    #    volumes:
-    #      - ${USERDIR}/docker/plexms:/config
-    #      - ${USERDIR}/Downloads/plex_tmp:/transcode
-    #      - ${USERDIR}/docker/media:/Media
-    #      - /docker/shared:/shared
-    #    devices:
-    #      - /dev/dri:/dev/dri
-    #    environment:
-    #      - TZ=${TZ}
-    #      - HOSTNAME="XXXXXXXXX"
-    #      - PLEX_CLAIM="XXXXXXXXXXXX"
-    #      - PLEX_UID=${PUID}
-    #      - PLEX_GID=${PGID}
-    #      - ADVERTISE_IP="XXXXXXXXXXX"
-    #==SONARR v4======================
-      sonarrv4:
-        image: "linuxserver/sonarr:develop"
-        container_name: "sonarrv4BETA"
-        volumes:
-          - ${USERDIR}/docker/sonarr4:/config
-          - ${USERDIR}/Downloads:/downloads
-          - ${USERDIR}/docker/media:/tv
-          - "/etc/localtime:/etc/localtime:ro"
-          - ${USERDIR}/docker/shared:/shared
-          - ${USERDIR}/docker/media:/Media
-        ports:
-            - "8081:8989"
-        restart: always
-        environment:
-          - PUID=${PUID}
-          - PGID=${PGID}
-          - TZ=${TZ}
+# Maintenance
+
+## Weekly
+
+1. Login to server using Putty and run the following commands
+
+    >     sudo apt update
+    >     sudo apt upgrade
+    >     cd docker
+    >     docker compose up -d
