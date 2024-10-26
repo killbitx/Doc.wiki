@@ -39,12 +39,20 @@ On your windows Machine
 7. Follow post installation [here](https://docs.docker.com/engine/install/linux-postinstall/)
 
 ## Setup your NAS
+1. Login to your synology NAS via the web interface
+2. Control Panel -> File Services -> NFS
+3. Enable NFS service
+4. Max NFS Protocol NFSv4
+5. Click "Apply"
+6. Create your Plex media folder (i.e. PlexMedia) if you already don't have one.
+7. If you already have media folder. Then you may need to create a NFS share
+8. Control Panel -> Shared Folder -> (Select Media Folder) -> Edit -> NFS Permission
+9. Click "Create", Added server ip address or dns name, "Squash = "Map all users to admin", tick all 3 tick boxes
 
-## Connect to your NAS
+## Connect your server to your NAS
 1. Back on your putty session copy the following commands and run them. This will update all the packages, install NFS, create a directory which will be used to map to your NAS.
 
 ***
-
     sudo apt-get update -y
     sudo apt-get upgrade -y
     sudo apt-get install nfs-common acl -y
@@ -56,7 +64,7 @@ On your windows Machine
     sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
     sudo mount -a
 
-3. If everything has work correctly if you run the following command you will see a green directory
+3. If everything has work correctly if you run the following command you will see a green directory `NASPlexMediaNFS`
 
 ***
     ls /media
