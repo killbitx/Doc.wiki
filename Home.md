@@ -64,7 +64,7 @@ On your windows Machine
     sudo su -c "echo 'XXX.XXX.XXX.XXXX:/volume1/PlexMedia /media/NASPlexMediaNFS nfs4 rw,timeo=11,async,bg,rsize=8192,wsize=8192,intr 0 0' >> /etc/fstab"
     sudo mount -a
 
-3. If everything has work correctly if you run the following command you will see a green directory `NASPlexMediaNFS`
+3. If everything has worked correctly if you run the following command you will see a green directory `NASPlexMediaNFS`
 
 ***
     ls /media
