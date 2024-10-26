@@ -7,8 +7,10 @@
 ***
 # 1. Setup
 ## 1.1 Create Ubuntu Bootable UBS Key
-1. On your windows machine run the application "Rufus" (From Software Required Section)
-2. Burn the Ubuntu ISO (From Software Required Section) to a USB Key
+1. On your windows machine install and run the Rufus
+2. Burn the Ubuntu ISO to a USB Key using Rufus
+3. Install Putty on your windows machine
+4. Install WinSCP on your windows machine
 
 ## 1.2 Install Ubuntu on Hardware
 1. On the hardware you want to install Ubuntu. Ensure it is powered off. Insert the USB key you have just created
@@ -23,6 +25,17 @@
 10 On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
 11. Continue any further screen hitting defaults
 12. Wait for installation to finish
+
+## 1.3 Installing Docker
+On your windows Machine
+
+1. Run the application `Putty` enter the server IP address into the `Host Name` filed, Enter a Name in the `Saved Sessions` Field and click Save
+2. Click `Open`
+3. You should be prompted with a black screen and a prompt asking for a `user name`. Enter the username you used when setting up the server and hit enter.
+4. You will now be asked for a `password`. Enter your password and hit enter.
+5. If all goes well you will now be logged in to you new server.
+6. To install docker and docker compose follow these  [instructions](https://docs.docker.com/engine/install/ubuntu/ )
+
 
 
 
