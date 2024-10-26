@@ -218,6 +218,41 @@ On your windows Machine
 
     >     docker compose up -d
 
+11.  After a minute you should see a list of the containers with a status - `Running`. If not, my instructions have messed up. It's probably a cut and pasted issue with the `docker-compose.yml` file
+
+# EVERYTHING IS GREEN
+
+1. If you got the Green running list you need to open a browser and go to the following url and supply a username and password. Don't worry to much if you have no idea what Portainer is for the moment. You need to do this within the first few minutes or it's a PITA to fix. The TLDR of Portainer, its like Windows Task Manager but for docker.
+
+`http://<server ip address>:9000`
+
+## Accessing your services
+
+You can access your services under the following urls and ports
+
+
+
+* portainer  : `http://<server ip address>:9000`    (GUI to manage stop, starting, delete of containers)
+* watchtower : na      (Will auto update all your containers)
+* sabnzb     : `http://<server ip address>:8181`
+* radarr     : `http://<server ip address>:7878`
+* sonarr     : `http://<server ip address>:8081`
+
+# Where is PLEX
+We haven't set Plex up yet. I wanted to make sure we got all the other services up and running first before getting Plex.
+
+1.Run Putty and login to the server
+2. Run the following commend
+
+    >     cd docker
+    >     nano docker-compose.yml
+
+3. Find the section of the file that starts `#==PLEX=================`
+4. The line below `#==PLEX=================` remove all lines that begin with `#` for that section
+5. Update the line `- HOSTNAME="XXXXXXXXX"` and replace `"XXXXXXXXX"` with the name you want to give your Plex server
+6. Update the line `- PLEX_CLAIM="XXXXXXXXXXXX"` and replace `"XXXXXXXXX"`
+7. Update the line ` - ADVERTISE_IP="XXXXXXXXXXX"` and replace `"XXXXXXXXX"`
+
 # Maintenance
 
 ## Weekly
