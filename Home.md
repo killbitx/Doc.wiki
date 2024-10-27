@@ -57,7 +57,7 @@ On your windows Machine
     >     sudo apt-get upgrade -y
     >     sudo apt-get install nfs-common acl -y
     >     sudo mkdir /media/NASPlexMediaNFS
-    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
+
 
 2. The command below will be used to map to your NAS. Change `XXX.XXX.XXX.XXXX:/volume1/PlexMedia` below for the IP address and share of your Synology
 
@@ -265,6 +265,7 @@ Run the following commands once a week.  One of the biggest issues is that the h
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
+    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
     >     sudo rsync -avW ~/docker/.  /media/NASPlexMediaNFS/BackupPlex/
     >     sudo rm -R ~/Downloads/incomplete/
     >     sudo rm -R ~/Downloads/completed/Movies/
@@ -276,6 +277,7 @@ This is a once only operation. Once you have done this you never have to do this
 
 1. On the server via putty, edit the crontab file by running the command below. If it asks you to select an editor. Select nano.
 
+    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
     >     sudo crontab -e
 
 2. Past the below text at the end of the file, however you will need to edit the `xxxxxxxx` to point to where your home directory is. The job will run at 3pm local time each day. It will backup all the contents of the docker folder and place it onto your NAS.
