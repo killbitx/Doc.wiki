@@ -86,6 +86,11 @@ On your windows Machine
 
 3. If everything has worked correctly if you run the following command you will see a green directory `NASPlexMediaNFS`
     >     ls /media
+
+4. Lets make a folder on your NAS for backing stuff up to in the future. Only do this if you saw the green directory as mentioned in the last step.
+
+    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
+
 ## Making the Magic Happen
 1. Creating the directory where everything will be stored
     >     mkdir ~/docker
@@ -285,7 +290,6 @@ Run the following commands once a week.  One of the biggest issues is that the h
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
-    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
     >     sudo rsync -avW ~/docker/.  /media/NASPlexMediaNFS/BackupPlex/
     >     sudo rm -R ~/Downloads/incomplete/
     >     sudo rm -R ~/Downloads/completed/Movies/
