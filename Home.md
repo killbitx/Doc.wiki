@@ -57,6 +57,7 @@ On your windows Machine
     >     sudo apt-get upgrade -y
     >     sudo apt-get install nfs-common acl -y
     >     sudo mkdir /media/NASPlexMediaNFS
+    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
 
 2. The command below will be used to map to your NAS. Change `XXX.XXX.XXX.XXXX:/volume1/PlexMedia` below for the IP address and share of your Synology
 
@@ -263,3 +264,5 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
+    >     rsync -avW ${USERDIR}/docker/.  /media/NASPlexMediaNFS/BackupPlex/
+
