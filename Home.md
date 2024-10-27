@@ -25,6 +25,24 @@
 10 On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
 11. Continue any further screen hitting defaults
 12. Wait for installation to finish
+13. Reboot the machine and login. Lets update the firmware
+    >     sudo fwupdmgr get-devices
+
+    >     sudo fwupdmgr refresh
+
+    >     sudo fwupdmgr get-updates
+
+    >     sudo fwupdmgr update
+
+14. If the machine doesn't reboot, enter the following command. You need this as it will update the bios. 
+
+    >     sudo reboot now
+
+15. Once the bios has updated and back at the login screen. Login one more time just to confirm everything is ok.
+
+**You are all done with direct access with the SERVER. feel free to stick the server away you no longer need direct access to the device. no monitor or keyboard access is required.**
+
+**`MAKE SURE THAT YOU HAVE ENABLED THE BOOT UP ON POWER LOSS IN THE BIOS SETTINGS`**
 
 ## 1.3 Installing Docker
 On your windows Machine
