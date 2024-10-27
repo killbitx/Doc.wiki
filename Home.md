@@ -268,7 +268,7 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
 
 ## Daily Backup (Optional)
 
-1. Edit the crontab file. If it asks you to select an editor. Select nano.
+1. On the server via putty, edit the crontab file by running the command below. If it asks you to select an editor. Select nano.
 
     >     sudo crontab -e
 
