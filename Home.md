@@ -313,18 +313,20 @@ This is a once only operation. Once you have done this you never have to do this
 
     >     0 03 * * * rsync -avW /home/xxxxxxxx/docker/. /media/NASPlexMediaNFS/BackupPlex/
 
-# Command You will need
+# Commands You will need to know or use
 
-The following are commands you will use at some point if there is an issue. Bing or google is your friend. The list below is just a highlight and not a detail explanation on how to use them. These are pretty much the vast majority of commands that you will need.
+The following are commands you will use at some point. Bing or google is your friend. The list below is just a highlight and not a detail explanation on how to use them. These are pretty much the vast majority of commands that you will need.
 
 * **cd** - This will navigate around the directory system just like MSDOS. (e.g cd ~ will go to the user directory)
 * **ls** - This is **dir** in MSDOS
 * **nano** - This is the text editor
 * **sudo** - This will run other commands as elevated permissions (i.e sudo nano readme.txt)
 * **chown** - This sets the permissions on a file or directory. 99.9% of the time its a permissions issue. mainly used with sudo (i.e sudo chown ...)
+* **chmod** - This changes the file type (e.g sudo chmod +x will make a file executable)
 * **cat** - This is useful to quickly view files or logs without editing them
 * **passwd** - Change your password
 * **sudo reboot now** - Reboots the system now
+* **sudo crontab -e** - edit the scheduler. used to setup regular jobs run by the admin. 
 * **docker compose up -d** - Rebuild all the containers. **Must be run in the docker folder**
 * **docker compose down --rmi all** - Stop and Delete all the containers . This will **NOT** delete your configurations. You will then need to issue the docker compose up -d command to force a rebuild. This is great to force all apps onto the latest builds.
 
