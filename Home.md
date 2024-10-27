@@ -55,7 +55,7 @@ On your windows Machine
 4. You will now be asked for a `password`. Enter your password and hit enter.
 5. If all goes well you will now be logged in to you new server.
 6. To install docker and docker compose follow these  [instructions](https://docs.docker.com/engine/install/ubuntu/ ) 
-**STOP AT STEP 3 Running the hello-world container**
+**STOP Once you have completed STEP 3 Running the hello-world container**
 7. Follow post installation [here](https://docs.docker.com/engine/install/linux-postinstall/)
 
 ## Setup your NAS
