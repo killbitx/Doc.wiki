@@ -163,7 +163,7 @@ On your windows Machine
     >     #    volumes:
     >     #      - ${USERDIR}/docker/plexms:/config
     >     #      - ${USERDIR}/Downloads/plex_tmp:/transcode
-    >     #      - ${USERDIR}/docker/media:/Media
+    >     #      - /media/NASPlexMediaNFS:/Media
     >     #      - /docker/shared:/shared
     >     #    devices:
     >     #      - /dev/dri:/dev/dri
