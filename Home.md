@@ -242,7 +242,7 @@ You can access your services under the following urls and ports
 # Where is PLEX
 We haven't set Plex up yet. I wanted to make sure we got all the other services up and running first before getting Plex.
 
-1.Run Putty and login to the server
+1. Run Putty and login to the server
 2. Run the following commend
 
     >     cd docker
