@@ -12,7 +12,7 @@
 3. Install Putty on your windows machine
 4. Install WinSCP on your windows machine
 
-## 1.2 Install Ubuntu on Hardware
+## 1.2 Installing Ubuntu on your Hardware
 1. On the hardware you want to install Ubuntu. Ensure it is powered off. Insert the USB key you have just created
 2. Power on the hardware and keep pressing `F12` This should take you into boot option
 3. Select the USB with Ubuntu on and hit enter
