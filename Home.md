@@ -323,3 +323,12 @@ The following are commands you will use at some point if there is an issue. Bing
 * **sudo** - This will run other commands as elevated permissions (i.e sudo nano readme.txt)
 * **chown** - This sets the permissions on a file or directory. 99.9% of the time its a permissions issue. mainly used with sudo (i.e sudo chown ...)
 * **cat** - This is useful to quickly view files or logs without editing them
+* **passwd** - Change your password
+* **sudo reboot now** - Reboots the system now
+* **docker compose up -d** - Rebuild all the containers. **Must be run in the docker folder**
+* **docker compose down --rmi all** - Stop and Delete all the containers . This will **NOT** delete your configurations. You will then need to issue the docker compose up -d command to force a rebuild. This is great to force all apps onto the latest builds.
+
+# Things to Note
+
+* Deleting the containers will **NOT** delete your configurations. Deleting the container via portainer or the command prompt will not delete any of your configurations. The configurations for the applications are held in the docker/<application> folder. If you delete that folder all config is lost.
+
