@@ -312,3 +312,14 @@ This is a once only operation. Once you have done this you never have to do this
 2. Past the below text at the end of the file, however you will need to edit the `xxxxxxxx` to point to where your home directory is. The job will run at 3pm local time each day. It will backup all the contents of the docker folder and place it onto your NAS.
 
     >     0 03 * * * rsync -avW /home/xxxxxxxx/docker/. /media/NASPlexMediaNFS/BackupPlex/
+
+# Command You will need
+
+The following are commands you will use at some point if there is an issue. Bing or google is your friend. The list below is just a highlight and not a detail explanation on how to use them. These are pretty much the vast majority of commands that you will need.
+
+* **cd** - This will navigate around the directory system just like MSDOS. (e.g cd ~ will go to the user directory)
+* **ls** - This is **dir** in MSDOS
+* **nano** - This is the text editor
+* **sudo** - This will run other commands as elevated permissions (i.e sudo nano readme.txt)
+* **chown** - This sets the permissions on a file or directory. 99.9% of the time its a permissions issue. mainly used with sudo (i.e sudo chown ...)
+* **cat** - This is useful to quickly view files or logs without editing them
