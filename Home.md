@@ -257,6 +257,7 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
 # Maintenance
 
 ## Weekly
+Run the following commands once a week.  One of the biggest issues is that the hard disk may fillup with incomplete downloads. removing them from time to time is a good practice.
 
 1. Login to server using Putty and run the following commands. These sets of commands will update your OS, update all the containers to the latest versions and do a complete backup of all your setups to your NAS. This may take some time. Do not Logout of the Putty session until it is finished
 
@@ -264,9 +265,14 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
-    >     sudo rsync -avW ${USERDIR}/docker/.  /media/NASPlexMediaNFS/BackupPlex/
+    >     sudo rsync -avW ~/docker/.  /media/NASPlexMediaNFS/BackupPlex/
+    >     sudo rm -R ~/Downloads/incomplete/
+    >     sudo rm -R ~/Downloads/completed/Movies/
+    >     sudo rm -R ~/Downloads/completed/tv/
+
 
 ## Daily Backup (Optional)
+This is a once only operation. Once you have done this you never have to do this again.
 
 1. On the server via putty, edit the crontab file by running the command below. If it asks you to select an editor. Select nano.
 
