@@ -26,6 +26,8 @@
 11. Continue any further screen hitting defaults
 12. Wait for installation to finish
 13. Reboot the machine and login. Lets update the firmware
+    >     sudo apt install fwupd
+
     >     sudo fwupdmgr get-devices
 
     >     sudo fwupdmgr refresh
