@@ -22,8 +22,8 @@
 7. Hit all default on next page and `Continue` on `Confirm destructive action`
 8. Add you `Name`, `Username`, `Server name` and `Password` and continue
 9. On the `SSH Configuration` Screen Install OPENSSH Server
-10 On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
-11. Continue any further screen hitting defaults
+10. On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
+11. Continue all further screens selecting defaults
 12. Wait for installation to finish
 13. Reboot the machine and login. Lets update the firmware
     >     sudo apt install fwupd
