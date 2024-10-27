@@ -266,3 +266,12 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
     >     docker compose up -d
     >     rsync -avW ${USERDIR}/docker/.  /media/NASPlexMediaNFS/BackupPlex/
 
+## Daily Backup (Optional)
+
+1. Edit the crontab file. If it asks you to select an editor. Select nano.
+
+    >     sudo crontab -e
+
+2. Past the below text at the end of the file, however you will need to edit the `xxxxxxxx` to point to where your home directory is. The job will run at 3pm local time each day. It will backup all the contents of the docker folder and place it onto your NAS.
+
+    >     #0 03 * * * rsync -avW /home/xxxxxxxx/docker/. /media/NASPlexMediaNFS/BackupPlex/
