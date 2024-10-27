@@ -251,8 +251,8 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
 3. Find the section of the file that starts `#==PLEX=================`
 4. The line below `#==PLEX=================` remove all lines that begin with `#` for that section
 5. Update the line `- HOSTNAME="XXXXXXXXX"` and replace `"XXXXXXXXX"` with the name you want to give your Plex server
-6. Update the line `- PLEX_CLAIM="XXXXXXXXXXXX"` and replace `"XXXXXXXXX"`
-7. Update the line ` - ADVERTISE_IP="XXXXXXXXXXX"` and replace `"XXXXXXXXX"`
+6. Update the line `- PLEX_CLAIM="XXXXXXXXXXXX"` and replace `"XXXXXXXXX"` with [https://plex.tv/claim](https://plex.tv/claim)
+7. Update the line ` - ADVERTISE_IP="http://XXX.XXX.XXX.XXX:32400/"` and replace `"XXX.XXX.XXX.XXX"`
 
 # Maintenance
 
