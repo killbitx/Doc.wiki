@@ -301,9 +301,8 @@ This is a once only operation. Once you have done this you never have to do this
 
 1. On the server via putty, edit the crontab file by running the command below. If it asks you to select an editor. Select nano.
 
-    >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
     >     sudo crontab -e
 
 2. Past the below text at the end of the file, however you will need to edit the `xxxxxxxx` to point to where your home directory is. The job will run at 3pm local time each day. It will backup all the contents of the docker folder and place it onto your NAS.
 
-    >     #0 03 * * * rsync -avW /home/xxxxxxxx/docker/. /media/NASPlexMediaNFS/BackupPlex/
+    >     0 03 * * * rsync -avW /home/xxxxxxxx/docker/. /media/NASPlexMediaNFS/BackupPlex/
