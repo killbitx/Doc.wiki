@@ -258,13 +258,13 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
 
 ## Weekly
 
-1. Login to server using Putty and run the following commands
+1. Login to server using Putty and run the following commands. These sets of commands will update your OS, update all the containers to the latest versions and do a complete backup of all your setups to your NAS. This may take some time. Do not Logout of the Putty session until it is finished
 
     >     sudo apt update
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
-    >     rsync -avW ${USERDIR}/docker/.  /media/NASPlexMediaNFS/BackupPlex/
+    >     sudo rsync -avW ${USERDIR}/docker/.  /media/NASPlexMediaNFS/BackupPlex/
 
 ## Daily Backup (Optional)
 
