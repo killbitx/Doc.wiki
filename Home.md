@@ -151,6 +151,8 @@ On your windows Machine
     >           - ${USERDIR}/Downloads/incomplete:/incomplete-downloads
     >           - ${USERDIR}/docker/shared:/shared
     >           - ${USERDIR}/docker/media:/Media
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
     >         ports:
     >           - "8181:8080"
     >         restart: always
@@ -171,6 +173,8 @@ On your windows Machine
     >           - "/etc/localtime:/etc/localtime:ro"
     >           - ${USERDIR}/docker/shared:/shared
     >           - /media/NASPlexMediaNFS:/Media
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
     >         ports:
     >           - "7878:7878"
     >         restart: always
@@ -211,6 +215,8 @@ On your windows Machine
     >           - "/etc/localtime:/etc/localtime:ro"
     >           - ${USERDIR}/docker/shared:/shared
     >           - /media/NASPlexMediaNFS:/Media
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
+    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
     >         ports:
     >             - "8081:8989"
     >         restart: always
