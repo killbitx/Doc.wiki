@@ -284,11 +284,18 @@ We haven't set Plex up yet. I wanted to make sure we got all the other services 
 5. Update the line `- HOSTNAME="XXXXXXXXX"` and replace `"XXXXXXXXX"` with the name you want to give your Plex server
 6. Update the line `- PLEX_CLAIM="XXXXXXXXXXXX"` and replace `"XXXXXXXXX"` with [https://plex.tv/claim](https://plex.tv/claim)
 7. Update the line ` - ADVERTISE_IP="http://XXX.XXX.XXX.XXX:32400/"` and replace `"XXX.XXX.XXX.XXX"`
+8. `CTRL+X` to save
+9. Run the following commend
+
+    >     docker compose up -d
+
+10. If everything went correct you would have got a bunch of containers stating they are running.
+11. Open a browser and navigate to `http://XXX.XXX.XXX.XXX:32400/web`, you should now be able to walk through the Plex setup. 
 
 # Maintenance
 
 ## Weekly
-Run the following commands once a week.  One of the biggest issues is that the hard disk may fillup with incomplete downloads. removing them from time to time is a good practice.
+Run the following commands once a week, via putty.  One of the biggest issues is that the hard disk may fillup with incomplete downloads. removing them from time to time is a good practice.
 
 1. Login to server using Putty and run the following commands. These sets of commands will update your OS, update all the containers to the latest versions and do a complete backup of all your setups to your NAS. This may take some time. Do not Logout of the Putty session until it is finished
 
@@ -296,7 +303,13 @@ Run the following commands once a week.  One of the biggest issues is that the h
     >     sudo apt upgrade
     >     cd docker
     >     docker compose up -d
+
+2. Back up your docker setup to your NAS. Only do this if you have not setup the optional daily back up job
+
     >     sudo rsync -avW ~/docker/.  /media/NASPlexMediaNFS/BackupPlex/
+
+3. Sometime the downloads don't get deleted for some strange reason and you need to delete them. It's recommended you delete them often. If you don't you will get errors. 
+
     >     sudo rm -R ~/Downloads/incomplete/
     >     sudo rm -R ~/Downloads/completed/Movies/
     >     sudo rm -R ~/Downloads/completed/tv/
@@ -332,5 +345,5 @@ The following are commands you will use at some point. Bing or google is your fr
 
 # Things to Note
 
-* Deleting the containers will **NOT** delete your configurations. Deleting the container via portainer or the command prompt will not delete any of your configurations. The configurations for the applications are held in the docker/<application> folder. If you delete that folder all config is lost.
+* Deleting the containers will **NOT** delete your configurations. Deleting the container via portainer or the command prompt will not delete any of your configurations. The configurations for the applications are held in the docker/<application> folder. If you delete that folder, all config is lost.
 
