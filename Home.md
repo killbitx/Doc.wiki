@@ -49,16 +49,16 @@
 ## 1.3 Installing Docker
 On your windows Machine
 
-1. Run the application `Putty` enter the server IP address into the `Host Name` filed, Enter a Name in the `Saved Sessions` Field and click Save
+1. Run the application `Putty` enter the server IP address into the `Host Name` field, Enter a Name in the `Saved Sessions` Field and click Save
 2. Click `Open`
 3. You should be prompted with a black screen and a prompt asking for a `user name`. Enter the username you used when setting up the server and hit enter.
 4. You will now be asked for a `password`. Enter your password and hit enter.
 5. If all goes well you will now be logged in to you new server.
 6. To install docker and docker compose follow these  [instructions](https://docs.docker.com/engine/install/ubuntu/ ) 
-**STOP Once you have completed STEP 3 Running the hello-world container**
+**STOP Once you have completed STEP 3, Running the hello-world container**
 7. Follow post installation [here](https://docs.docker.com/engine/install/linux-postinstall/)
 
-## Setup your NAS
+## Setup your NAS for NFS - (SYNOLOGY)
 1. Login to your synology NAS via the web interface
 2. Control Panel -> File Services -> NFS
 3. Enable NFS service
