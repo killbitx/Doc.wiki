@@ -193,7 +193,7 @@ On your windows Machine
     >     #      - ${USERDIR}/docker/plexms:/config
     >     #      - ${USERDIR}/Downloads/plex_tmp:/transcode
     >     #      - /media/NASPlexMediaNFS:/Media
-    >     #      - /docker/shared:/shared
+    >     #      - ${USERDIR}/docker/shared:/shared
     >     #    devices:
     >     #      - /dev/dri:/dev/dri
     >     #    environment:
