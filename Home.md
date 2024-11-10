@@ -152,7 +152,7 @@ On your windows Machine
     >           - ${USERDIR}/docker/shared:/shared
     >           - ${USERDIR}/docker/media:/Media
     >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
-    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
+    >           - ${USERDIR}/Downloads/completed/movies:/downloads/completed/movies
     >         ports:
     >           - "8181:8080"
     >         restart: always
@@ -174,7 +174,7 @@ On your windows Machine
     >           - ${USERDIR}/docker/shared:/shared
     >           - /media/NASPlexMediaNFS:/Media
     >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
-    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
+    >           - ${USERDIR}/Downloads/completed/movies:/downloads/completed/movies
     >         ports:
     >           - "7878:7878"
     >         restart: always
@@ -216,7 +216,7 @@ On your windows Machine
     >           - ${USERDIR}/docker/shared:/shared
     >           - /media/NASPlexMediaNFS:/Media
     >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/tv
-    >           - ${USERDIR}/Downloads/completed/tv:/downloads/completed/Movies
+    >           - ${USERDIR}/Downloads/completed/movies:/downloads/completed/movies
     >         ports:
     >             - "8081:8989"
     >         restart: always
@@ -311,7 +311,7 @@ Run the following commands once a week, via putty.  One of the biggest issues is
 3. Sometime the downloads don't get deleted for some strange reason and you need to delete them. It's recommended you delete them often. If you don't you will get errors. 
 
     >     sudo rm -R ~/Downloads/incomplete/
-    >     sudo rm -R ~/Downloads/completed/Movies/
+    >     sudo rm -R ~/Downloads/completed/movies/
     >     sudo rm -R ~/Downloads/completed/tv/
 
 
