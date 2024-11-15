@@ -311,6 +311,7 @@ Run the following commands once a week, via putty.  One of the biggest issues is
 3. Sometime the downloads don't get deleted for some strange reason and you need to delete them. It's recommended you delete them often. If you don't you will get errors. 
 
     >     sudo rm -R ~/Downloads/incomplete/
+
     >     sudo rm -R ~/Downloads/completed/movies/
     >     sudo rm -R ~/Downloads/completed/tv/
 
