@@ -25,7 +25,7 @@
 10. On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
 11. Continue all further screens selecting defaults
 12. Wait for installation to finish
-13. [**OPTIONAL **- Only do this on fresh hardware. Not required on a VM / Virtual machine] Reboot the machine and login. Lets update the firmware
+13. **OPTIONAL** - Only do this on fresh hardware. Not required on a VM / Virtual machine] Reboot the machine and login. Lets update the firmware
     >     sudo apt install fwupd
 
     >     sudo fwupdmgr get-devices
@@ -58,7 +58,7 @@ On your windows Machine
 **STOP Once you have completed STEP 3, Running the hello-world container**
 7. Follow post installation [here](https://docs.docker.com/engine/install/linux-postinstall/)
 
-## Setup your NAS for NFS - (SYNOLOGY)
+## 1.4 Setup your NAS for NFS - (SYNOLOGY)
 1. Login to your synology NAS via the web interface
 2. Control Panel -> File Services -> NFS
 3. Enable NFS service
@@ -69,7 +69,7 @@ On your windows Machine
 8. Control Panel -> Shared Folder -> (Select Media Folder) -> Edit -> NFS Permission
 9. Click "Create", Add server ip address or dns name, "Squash = "Map all users to admin", tick all 3 tick boxes
 
-## Connect your server to your NAS
+## 1.5 Connect your server to your NAS
 1. Back on your putty session copy the following commands and run them. This will update all the packages, install NFS, create a directory which will be used to map to your NAS.
 
 
@@ -91,7 +91,7 @@ On your windows Machine
 
     >     sudo mkdir /media/NASPlexMediaNFS/BackupPlex
 
-## Making the Magic Happen
+## 1.6 Making the Magic Happen
 1. Creating the directory where everything will be stored
     >     mkdir ~/docker
     >     cd docker
