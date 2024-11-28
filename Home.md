@@ -1,7 +1,7 @@
 # Welcome
 
-How to build a new Media server from scratch. This was originally here and has now move to [New Media Server](../1.-New-Media-System)
+How to build a new Media server from scratch. This was originally here and has now move to [New Media Server](1.-New-Media-System)
 
-How to recover or rebuild you Media server [Recover / Rebuild System](../2.-Recover-System)
+How to recover or rebuild you Media server [Recover / Rebuild System](2.-Recover-System)
 
-Here is a list of [Maintenance tasks and useful Command](../3.-Commands-and-Maintenance)
+Here is a list of [Maintenance tasks and useful Command](3.-Commands-and-Maintenance)
