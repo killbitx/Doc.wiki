@@ -25,7 +25,7 @@
 10. On the Packages screen **DO NOT** Install an further packages. Not this screen says docker. Do not install docker from here. 
 11. Continue all further screens selecting defaults
 12. Wait for installation to finish
-13. Reboot the machine and login. Lets update the firmware
+13. [**OPTIONAL **- Only do this on fresh hardware. Not required on a VM / Virtual machine] Reboot the machine and login. Lets update the firmware
     >     sudo apt install fwupd
 
     >     sudo fwupdmgr get-devices
